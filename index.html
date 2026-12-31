@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1728">
+  <title>Weatherly | Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">W</span> weatherly<span>.</span></a>
+      <div class="live-label"><i></i> LIVE WEATHER</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR DAILY WEATHER COMPANION</p>
+      <h1>Look outside.<br><span>Plan ahead.</span></h1>
+      <p class="intro-copy">Real-time conditions and a five-day outlook for wherever life takes you.</p>
+    </section>
+
+    <form id="form" class="search-form" novalidate>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <label class="sr-only" for="city">Search city</label>
+      <input id="city" type="search" placeholder="Search a city — e.g. Kolkata" autocomplete="off" maxlength="80">
+      <button id="searchButton" type="submit">Search <span>↗</span></button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">Search for a city to see its weather.</p>
+
+    <section id="weather" class="weather-content" hidden>
+      <div class="location-row">
+        <div>
+          <p class="section-kicker">CURRENT WEATHER</p>
+          <h2 id="location">—</h2>
+          <p id="updated" class="updated">Live conditions</p>
+        </div>
+        <div class="today-chip" id="today">TODAY</div>
+      </div>
+
+      <article class="current-card">
+        <div class="current-main">
+          <div class="weather-symbol" id="currentIcon" aria-hidden="true">☀</div>
+          <div>
+            <div class="temperature"><span id="temperature">--</span><sup>°C</sup></div>
+            <p id="condition" class="condition">—</p>
+          </div>
+        </div>
+        <div class="current-details">
+          <div class="detail"><span class="detail-icon">↗</span><div><small>WIND SPEED</small><strong id="wind">-- km/h</strong></div></div>
+          <div class="detail"><span class="detail-icon">◉</span><div><small>WEATHER CODE</small><strong id="code">--</strong></div></div>
+        </div>
+      </article>
+
+      <div class="forecast-heading">
+        <div><p class="section-kicker">THE WEEK AHEAD</p><h2>5-day forecast</h2></div>
+        <span class="forecast-note">Daily high & low</span>
+      </div>
+      <div id="forecast" class="forecast-grid"></div>
+      <p class="source-note">Weather data provided by Open-Meteo. Temperatures are shown in °C.</p>
+    </section>
+
+    <footer class="footer"><span>WEATHERLY DASHBOARD</span><span>BUILT BY SANDHYA OJHA</span></footer>
+  </main>
+</body>
+</html>
